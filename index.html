@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEIC Writing - Part 2 Email</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body { font-family: Arial, sans-serif; background-color:#fff8f0; margin:0; padding:0; text-align:center;}
+header { background-color:#ffd6ba; padding:15px 20px; font-weight:bold; color:#7a4e3e;
+ display:flex; align-items:center; justify-content:center; position:relative;}
+.header-left { position:absolute; left:20px;}
+.header-left a { display:flex; align-items:center; gap:8px; font-size:18px; color:#7a4e3e; text-decoration:none;}
+.header-center { font-size:22px; font-weight:bold;}
+
+.top-select { display:flex; justify-content:flex-start; margin:20px; width:100%;}
+select { padding:8px 14px; font-size:18px; border-radius:8px; border:2px solid #a0e7e5; background-color:#e3fdfd;}
+
+#timerBox { margin:-10px auto 5px auto; font-size:24px; text-align:center;}
+#timerBox button { margin-left:10px; padding:6px 12px; font-size:18px; border-radius:8px; border:none; cursor:pointer; background-color:#a0e7e5;}
+#timerBox button:hover { background-color:#ffb3ba;}
+
+.exercise { width:90%; margin:20px auto; font-size:20px; display:flex; gap:25px; justify-content:center;}
+.email-side { width:40%; background:#DBDBDB;padding:10px; text-align:left;}   /* ô email trái */
+
+
+/* ô email phải */
+
+.email-box {
+  width:100%;
+  height:330px;
+  padding:20px;                 /* tăng để cách đều viền */
+  background:white;
+  overflow-y:auto;
+  font-size:18px;
+  white-space:pre-line;
+  text-align:left;
+  box-sizing:border-box;         /* đảm bảo padding không làm lệch kích thước */
+}
+.write-side {
+  width:58%;
+  background:#FBF3D1;
+    padding:10px;                 /* giúp textarea cách đều 4 phía */
+  text-align:left;
+  box-sizing:border-box;        /* đảm bảo không tràn */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+textarea { width:100%; height:305px; font-size:18px; font-family: Arial; color:#2C3930; padding:10px;
+ resize:vertical;  text-align:left;}
+
+.exercise-buttons { margin:20px;}
+.exercise-buttons button { padding:10px 18px; font-size:20px; border-radius:8px; border:none; margin-right:15px; cursor:pointer;}
+.exercise-buttons button:nth-child(1){background:#32CD32;color:white;}
+.exercise-buttons button:nth-child(1):hover{background:#FFB4A2;}
+.exercise-buttons button:nth-child(2){background:#1E90FF;color:white;}
+.exercise-buttons button:nth-child(2):hover{background:#FFB4A2;}
+
+/* Submit bình thường */
+.exercise-buttons button:nth-child(3){
+  background:#FFD966;     /* vàng nhạt */
+  color:#000;
+}
+
+/* Submit hover */
+.exercise-buttons button:nth-child(3):hover{
+  background:#FFB4A2;     /* vàng đậm hơn chút */
+  color:#000;
+}
+
+
+
+#sampleBox {
+  display:none;
+  margin:15px auto;
+  width:70%;
+  background:#ffffff;
+  border:2px solid #a0e7e5;
+  border-radius:10px;
+  padding:24px;                 /* tăng padding */
+  font-size:19px;
+  white-space:pre-line;
+  text-align:left;
+  box-sizing:border-box;        /* Nằm gọn trong khung */
+}
+footer { margin-top:25px;}
+
+
+@media (max-width: 768px) {
+  .exercise {
+    flex-wrap: wrap;            /* Cho 2 khung xuống hàng */
+  }
+
+  .email-side,
+  .write-side {
+    width:100% !important;      /* Full width mỗi khung */
+    margin-bottom:15px;         /* Tách khung trên dưới: đẹp, dễ nhìn */
+  }
+
+  textarea {
+    min-height:220px;           /* Nhỏ lại cho hợp màn hình */
+  }
+}
+
+
+
+</style>
+</head>
+
+<body>
+<header>
+  <div class="header-left">
+    <a href="https://ketng91.github.io/lopanhthayket/"><i class="fa-solid fa-house"></i> Lớp Anh thầy Kết</a>
+  </div>
+  <div class="header-center">TOEIC Writing Part 2: Email</div>
+</header>
+
+<div class="top-select">
+<select id="exerciseList">
+<option value="1">Test 1</option>
+<option value="2">Test 2</option>
+<option value="3">Test 3</option>
+<option value="4">Test 4</option>
+<option value="5">Test 5</option>
+<option value="6">Test 6</option>
+<option value="7">Test 7</option>
+<option value="8">Test 8</option>
+<option value="9">Test 9</option>
+<option value="10">Test 10</option>
+
+
+
+</select>
+</div>
+
+<div id="timerBox"><span id="timer">10:00</span>
+<button onclick="startTimer()">Start</button>
+<button onclick="resetTimer()">Reset</button>
+</div>
+
+<div class="exercise">
+  <div class="email-side">
+    <div class="email-box" id="emailBox"></div>
+  </div>
+  <div class="write-side">
+    <div class="directions" id="directionBox">
+      Directions: Respond to the e-mail. Make TWO requests.
+    </div>
+    <textarea id="answerBox" placeholder="Write your email response here..."></textarea>
+  </div>
+</div>
+
+<div class="exercise-buttons">
+<button onclick="toggleSample()">Check Answer</button>
+<button onclick="nextMail()">Next</button>
+<button onclick="submitAnswers()">Submit</button>
+</div>
+
+<div id="sampleBox"></div>
+
+<footer>Chăm chỉ thì đậu!</footer>
+
+<script>
+// EMAIL DATA
+const tests={
+1:[
+{email:`Directions: Read the e-mail below.
+
+From: C. Torina, Customer Service Representative
+To: J. Samuel, Director of Shipping
+Subject: Delivery delay
+Sent: June 25, 11:07 A.M.
+I heard from one of our customers, Jenny Smith, that she still hasn’t received the wedding invitation cards she ordered. We promised to make this delivery by June 15. She seems to be quite upset. Can you look into this, please?
+Best regards,
+C. Torina`,
+direction:`Directions: Respond to the e-mail as if you are J. Samuel. In your e-mail, describe TWO steps you will take to handle the situation and make ONE request.`,
+sample:`Dear Ms. Torina,
+Thank you for informing me about the issue with Ms. Smith’s delivery. I sincerely apologize for the inconvenience caused.
+To address this matter, I will first contact our logistics team to identify the cause of the delay and ensure the shipment is prioritized. Secondly, I will arrange for express shipping at no additional cost to guarantee she receives the cards promptly.
+Could you please provide me with Ms. Smith’s order details, including her contact information, so I can update her directly about the resolution?
+Thank you for bringing this to my attention, and I will ensure this situation is handled swiftly.
+Warm regards,
+J. Samuel`},
+
+{email:`Directions: Read the e-mail below.
+
+From: Randy Emerick, Assistant to Vice President
+To: All staff
+Subject: Vice-president's retirement party
+Sent: January 27, 1:15 P.M.
+Vice-President Jerry Silveria's retirement party will take place at the Grand Traverse Resort on February 9 at 7:00 P.M. We are asking that employees help with preparations for the party.`,
+direction:`Respond to the e-mail as if you are an employee at this company. In your e-mail, ask TWO questions and ONE suggestion about organizing the party.`,
+sample:`Dear Manager, ...`}
+],
+2:[
+{email:`Directions: Read the e-mail below.
+
+From: Ken Smith
+To: Aaron Devlin, President, First Insurance Agency
+Subject: Interview
+Sent: March 29, 8:16 A.M.
+Dear Mr. Devlin,
+I have a job interview scheduled for next Monday at 3:00 P.M. However, I am afraid there have been some changes in my current schedule, so I have to work until late at night that day. Could you possibly reschedule my interview date? I look forward to meeting you soon.
+Best regards,
+Ken Smith`,
+direction:`Directions: Respond to the e-mail as if you are Aaron Devlin. In your e-mail, suggest TWO possible times for holding the interview and request ONE item that Ken Smith should bring with him.`,
+sample:`Dear Office, ...`},
+
+{email:`Directions: Read the e-mail below.
+
+From: Sunny Clothing Shop
+To: Valued customers
+Subject: Gift card
+Sunny Clothing is thrilled to announce the grand opening of our new store in the Vincom Shopping Mall, and we have a gift card of 500 for a lucky customer. Tell us why you like the shop and wait to become the lucky customer.`,
+direction:`Respond to the email. Respond as if you are a customer. In your e-mail, give TWO reasons and ask ONE question.`,
+sample:`Dear Coach, ...`}
+],
+3:[
+{email:`Directions: Read the e-mail below.
+
+From: David
+To: Book club members
+Subject: Ask for suggestions
+Thanks to your support, our business has grown recently. To further improve our book club for the future, we would value your opinion. Thank you for your suggestions.`,
+direction:`Directions: Respond to the email as if you are a book club member. In your email, give the manager ONE suggestion and TWO reasons.`,
+sample:`Dear School Board, ...`},
+
+{email:`Directions: Read the e-mail below.
+
+From: John Carter
+To: HR Department
+Subject: Inquiry About Chef Position
+Sent: April 10, 9:45 A.M.
+Dear HR Team,
+I recently saw your advertisement for a chef position at your restaurant and am very interested in applying. Could you please provide more details about the role and the application process? I have five years of experience as a sous chef and am eager to contribute to your team.
+Best regards,
+John Carter`,
+direction:`Respond to the e-mail as if you are a representative of the restaurant’s HR department. In your e-mail, provide TWO pieces of information about the chef position and make ONE request for the applicant.`,
+sample:`Dear IT Team, ...`}
+],
+
+4:[
+{email:`Directions: Read the e-mail below.
+
+From: Michael Brown
+To: Customer Service Team
+Subject: Complaint About Car Rental Service
+Sent: June 1, 11:20 A.M.
+Dear Customer Service Team,
+I am writing to express my dissatisfaction with the car rental service I received from your company last week. The vehicle I rented was not clean, and I experienced delays during the pickup process. Please address these issues as soon as possible.
+Regards,
+Michael Brown`,
+direction:`Directions: Respond to the e-mail as if you are a customer service representative from the car rental company. In your e-mail, provide ONE piece of information about how the company will address the complaint and ask TWO questions to gather more details about the customer’s experience.`,
+sample:`Dear School Board, ...`},
+
+{email:`Directions: Read the e-mail below.
+
+From: Lisa Thompson, Office Manager
+To: All Staff
+Subject: Office Renovation Project
+Sent: March 15, 10:30 A.M.
+Dear Team,
+We are excited to announce that our office will undergo a renovation to improve our working environment. The renovation is scheduled to begin on April 1 and will focus on enhancing the workspace to make it more comfortable and efficient. We value your input and would like your help in suggesting ideas for this project.
+Best regards,
+Lisa Thompson
+Office Manager`,
+direction:`Directions: Respond to the e-mail as if you are an employee at this company. In your e-mail, ask TWO questions and make ONE suggestion about the office renovation project.`,
+sample:`Dear IT Team, ...`}
+],
+
+5:[
+{email:`Directions: Read the e-mail below.
+
+From: David
+To: Book club members
+suggestions.`,
+direction:`Directions: Respond to the email as if you are a book club member. In your email, give the manager ONE suggestion and TWO reasons.`,
+sample:`Dear School Board, ...`},
+
+{email:`From: IT Team
+Subject: Internet Outage
+Service down until noon tomorrow.`,
+direction:`Say how it affects you and request ONE solution.`,
+sample:`Dear IT Team, ...`}
+],
+
+6:[
+{email:`Directions: Read the e-mail below.
+
+From: David
+To: Book club members
+suggestions.`,
+direction:`Directions: Respond to the email as if you are a book club member. In your email, give the manager ONE suggestion and TWO reasons.`,
+sample:`Dear School Board, ...`},
+
+{email:`From: IT Team
+Subject: Internet Outage
+Service down until noon tomorrow.`,
+direction:`Say how it affects you and request ONE solution.`,
+sample:`Dear IT Team, ...`}
+],
+
+7:[
+{email:`Directions: Read the e-mail below.
+
+From: David
+To: Book club members
+suggestions.`,
+direction:`Directions: Respond to the email as if you are a book club member. In your email, give the manager ONE suggestion and TWO reasons.`,
+sample:`Dear School Board, ...`},
+
+{email:`From: IT Team
+Subject: Internet Outage
+Service down until noon tomorrow.`,
+direction:`Say how it affects you and request ONE solution.`,
+sample:`Dear IT Team, ...`}
+],
+
+8:[
+{email:`Directions: Read the e-mail below.
+
+From: David
+To: Book club members
+suggestions.`,
+direction:`Directions: Respond to the email as if you are a book club member. In your email, give the manager ONE suggestion and TWO reasons.`,
+sample:`Dear School Board, ...`},
+
+{email:`From: IT Team
+Subject: Internet Outage
+Service down until noon tomorrow.`,
+direction:`Say how it affects you and request ONE solution.`,
+sample:`Dear IT Team, ...`}
+],
+
+9:[
+{email:`Directions: Read the e-mail below.
+
+From: David
+To: Book club members
+suggestions.`,
+direction:`Directions: Respond to the email as if you are a book club member. In your email, give the manager ONE suggestion and TWO reasons.`,
+sample:`Dear School Board, ...`},
+
+{email:`From: IT Team
+Subject: Internet Outage
+Service down until noon tomorrow.`,
+direction:`Say how it affects you and request ONE solution.`,
+sample:`Dear IT Team, ...`}
+],
+
+10:[
+{email:`Directions: Read the e-mail below.
+
+From: David
+To: Book club members
+suggestions.`,
+direction:`Directions: Respond to the email as if you are a book club member. In your email, give the manager ONE suggestion and TWO reasons.`,
+sample:`Dear School Board, ...`},
+
+{email:`From: IT Team
+Subject: Internet Outage
+Service down until noon tomorrow.`,
+direction:`Say how it affects you and request ONE solution.`,
+sample:`Dear IT Team, ...`}
+],
+
+
+
+
+
+
+
+
+
+
+};
+
+let currentTest=1,index=0,answers=["",""];
+
+// Load
+document.getElementById("exerciseList").addEventListener("change",e=>{
+ currentTest=e.target.value; index=0; answers=["",""];
+ loadMail(); hideSample(); resetTimer();
+});
+
+function loadMail(){
+ const item=tests[currentTest][index];
+ document.getElementById("emailBox").innerText=item.email;
+ document.getElementById("directionBox").innerText=item.direction;
+ document.getElementById("answerBox").value=answers[index];
+}
+
+// Next (RESET + AUTO START)
+function nextMail(){
+ saveAnswer();
+ if(index<tests[currentTest].length-1){
+   index++;
+   loadMail();
+   hideSample();
+   resetTimer();
+   startTimer();
+ }
+}
+
+function saveAnswer(){answers[index]=document.getElementById("answerBox").value;}
+
+// Sample
+function toggleSample(){
+ let box=document.getElementById("sampleBox");
+ if(box.style.display==="block"){hideSample();return;}
+ box.style.display="block";
+ box.innerText=tests[currentTest][index].sample;
+}
+function hideSample(){document.getElementById("sampleBox").style.display="none";}
+
+// Submit
+function submitAnswers(){
+ saveAnswer();
+ let text="";answers.forEach((a,i)=>text+=`Email ${i+1}:\n${a}\n\n`);
+ const blob=new Blob([text],{type:"text/plain"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");link.href=url;link.download="TOEIC_email_answers.txt";link.click();
+ URL.revokeObjectURL(url);
+}
+
+// TIMER
+let timerInterval,remaining=600;
+function startTimer(){clearInterval(timerInterval);timerInterval=setInterval(()=>{remaining--;if(remaining<=0)clearInterval(timerInterval);updateTimer();},1000);}
+function resetTimer(){clearInterval(timerInterval);remaining=600;updateTimer();}
+function updateTimer(){let m=Math.floor(remaining/60),s=remaining%60;
+ document.getElementById("timer").innerText=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+loadMail();updateTimer();
+</script>
+</body>
+</html>
